@@ -1,16 +1,288 @@
+
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout
+  title="The Tiller Family"
+  description="Welcome to the Tiller family corner of the internet. Meet Andrew and Hope."
+>
+  <section class="hero">
+    <div class="hero-decoration" aria-hidden="true">
+      <span class="bat bat-left">✧</span>
+      <span class="moon">☾</span>
+      <span class="bat bat-right">✧</span>
+    </div>
+
+    <p class="eyebrow">A little corner of the internet</p>
+
+    <h1>Welcome to the<br /><span>Tiller Family</span></h1>
+
+    <p class="hero-description">
+      A home for our projects, interests, adventures, and occasional
+      supernatural happenings.
+    </p>
+
+    <div class="hero-divider" aria-hidden="true">
+      <span>✦</span>
+    </div>
+
+    <p class="hero-note">Stay awhile. Don't mind the ghosts.</p>
+  </section>
+
+  <section class="family-section" aria-labelledby="family-heading">
+    <div class="section-heading">
+      <p class="eyebrow">Meet the family</p>
+      <h2 id="family-heading">Choose your destination</h2>
+      <p>Two people, two corners of the web, one family.</p>
+    </div>
+
+    <div class="family-grid">
+      <a class="family-card andrew" href="https://andrew.tiller.boo/">
+        <span class="card-decoration" aria-hidden="true">✦</span>
+        <span class="card-icon" aria-hidden="true">☾</span>
+        <h3>Andrew</h3>
+        <p>
+          Technology, projects, mechanical adventures, and whatever
+          else catches my curiosity.
+        </p>
+        <span class="card-link">Enter Andrew's corner <span aria-hidden="true">→</span></span>
+      </a>
+
+      <a class="family-card hope" href="https://hope.tiller.boo/">
+        <span class="card-decoration" aria-hidden="true">✧</span>
+        <span class="card-icon" aria-hidden="true">✿</span>
+        <h3>Hope</h3>
+        <p>
+          A personal space for interests, creativity, projects,
+          and adventures.
+        </p>
+        <span class="card-link">Enter Hope's corner <span aria-hidden="true">→</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="closing">
+    <span class="closing-ghost" aria-hidden="true">☻</span>
+    <p class="closing-quote">
+      There's no place like home.
+    </p>
+    <p class="closing-note">Especially when it's a little haunted.</p>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 110px var(--page-gutter) 90px;
+    text-align: center;
+  }
+
+  .hero-decoration {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 38px;
+    margin-bottom: 32px;
+    color: var(--color-gold);
+  }
+
+  .moon {
+    font-size: 3.5rem;
+  }
+
+  .bat {
+    font-size: 2rem;
+  }
+
+  .bat-left {
+    transform: rotate(-15deg);
+  }
+
+  .bat-right {
+    transform: rotate(15deg);
+  }
+
+  .eyebrow {
+    color: var(--color-gold);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .hero h1 {
+    margin: 20px 0;
+    font-size: clamp(2.5rem, 7vw, 5rem);
+    letter-spacing: 0.035em;
+  }
+
+  .hero h1 span {
+    color: var(--color-gold);
+  }
+
+  .hero-description {
+    max-width: 580px;
+    margin: 24px auto;
+    color: var(--color-muted);
+    font-size: 1.05rem;
+  }
+
+  .hero-divider {
+    margin: 38px 0 20px;
+    color: var(--color-gold);
+  }
+
+  .hero-divider span {
+    font-size: 1.4rem;
+  }
+
+  .hero-note {
+    color: var(--color-ivory);
+    font-family: var(--font-accent);
+    font-size: 1.15rem;
+    font-style: italic;
+  }
+
+  .family-section {
+    max-width: var(--content-width);
+    margin: 0 auto;
+    padding: 55px var(--page-gutter) 100px;
+  }
+
+  .section-heading {
+    margin-bottom: 42px;
+    text-align: center;
+  }
+
+  .section-heading h2 {
+    margin: 12px 0;
+    font-size: clamp(1.7rem, 4vw, 2.5rem);
+  }
+
+  .section-heading > p:last-child {
+    color: var(--color-muted);
+  }
+
+  .family-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .family-card {
+    position: relative;
+    display: flex;
+    min-height: 310px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 36px;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: 8px;
+    color: var(--color-ivory);
+    transition:
+      transform 200ms ease,
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .family-card:hover {
+    color: var(--color-ivory);
+    transform: translateY(-5px);
+    border-color: var(--color-gold);
+  }
+
+  .andrew {
+    background:
+      radial-gradient(circle at 90% 10%, rgba(178, 138, 69, 0.13), transparent 45%),
+      var(--color-emerald);
+  }
+
+  .hope {
+    background:
+      radial-gradient(circle at 90% 10%, rgba(178, 138, 69, 0.13), transparent 45%),
+      var(--color-burgundy);
+  }
+
+  .card-decoration {
+    position: absolute;
+    top: 24px;
+    right: 28px;
+    color: var(--color-gold);
+    font-size: 1.5rem;
+  }
+
+  .card-icon {
+    color: var(--color-gold);
+    font-size: 2.5rem;
+  }
+
+  .family-card h3 {
+    margin: 18px 0 8px;
+    font-size: 1.8rem;
+  }
+
+  .family-card p {
+    max-width: 340px;
+    margin: 0 0 28px;
+    color: rgba(232, 223, 208, 0.8);
+    font-size: 0.95rem;
+  }
+
+  .card-link {
+    margin-top: auto;
+    color: var(--color-gold);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .closing {
+    padding: 55px var(--page-gutter) 85px;
+    border-top: 1px solid var(--color-border);
+    text-align: center;
+    background: rgba(33, 27, 43, 0.45);
+  }
+
+  .closing-ghost {
+    display: inline-block;
+    color: var(--color-gold);
+    font-size: 2rem;
+  }
+
+  .closing-quote {
+    margin: 14px 0 4px;
+    font-family: var(--font-accent);
+    font-size: 1.5rem;
+    font-style: italic;
+  }
+
+  .closing-note {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 650px) {
+    .hero {
+      padding-top: 75px;
+      padding-bottom: 65px;
+    }
+
+    .family-grid {
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    .family-card {
+      min-height: 260px;
+      padding: 28px;
+    }
+
+    .family-section {
+      padding-bottom: 70px;
+    }
+  }
+</style>
