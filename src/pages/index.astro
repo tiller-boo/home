@@ -13,6 +13,12 @@ import BaseLayout from '../layouts/BaseLayout.astro';
       <span class="moon">☾</span>
       <span class="bat bat-right">✧</span>
     </div>
+    <img
+      class="hero-ghost"
+      src="/images/ghost.svg"
+      alt=""
+      aria-hidden="true"
+    />
 
     <p class="eyebrow">A little corner of the internet</p>
 
@@ -76,7 +82,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     position: relative;
     max-width: 900px;
     margin: 0 auto;
-    padding: 110px var(--page-gutter) 90px;
+    padding: 55px var(--page-gutter) 35px;
     text-align: center;
   }
 
@@ -85,8 +91,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
     align-items: center;
     justify-content: center;
     gap: 38px;
-    margin-bottom: 32px;
+    margin-bottom: 18px;
     color: var(--color-gold);
+  }
+
+    .hero-ghost {
+    display: block;
+    width: 125px;
+    height: auto;
+    margin: 0 auto 28px;
+    filter: drop-shadow(0 8px 18px rgba(178, 138, 69, 0.12));
   }
 
   .moon {
@@ -131,7 +145,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   }
 
   .hero-divider {
-    margin: 38px 0 20px;
+    margin: 22px 0 10px;
     color: var(--color-gold);
   }
 
@@ -149,11 +163,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
   .family-section {
     max-width: var(--content-width);
     margin: 0 auto;
-    padding: 55px var(--page-gutter) 100px;
+    padding: 25px var(--page-gutter) 80px;
   }
 
   .section-heading {
-    margin-bottom: 42px;
+    margin-bottom: 28px;
     text-align: center;
   }
 
